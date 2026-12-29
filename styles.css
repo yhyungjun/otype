@@ -571,6 +571,7 @@ body {
 
 /* ===== 허브: 테스트 목록 카드 ===== */
 .test-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 24px; }
+.hub-subtitle { font-size: 1.2rem; margin: 40px 0 -8px; }
 .test-card { display: flex; align-items: center; gap: 18px; text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; box-shadow: var(--shadow-sm); transition: transform .12s ease, box-shadow .2s; }
 .test-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
 .test-card::after { content: "›"; margin-left: auto; font-size: 1.6rem; line-height: 1; color: var(--muted); }
