@@ -199,11 +199,17 @@ function runTest(test) {
     Object.assign(scores, state.prelude || {});
     const profile = test.buildProfile(scores);
     state.lastResult = { scores, profile };
-    renderSummaryCard(document.getElementById("result-summary"), scores, profile);
-    test.renderResult(document.getElementById("result-mount"), {
-      scores,
-      profile,
-      nickname: state.nickname,
+    const summary = document.getElementById("result-summary");
+    renderSummaryCard(summary, scores, profile);
+    // 카드를 뒤집기 전에는 상세 결과·버튼을 숨긴다. 상세는 공개 후에 그려야 막대가 차오르는 모습이 보인다.
+    views.result.classList.add("is-sealed");
+    sealCard(summary, test.meta.name, () => {
+      views.result.classList.remove("is-sealed");
+      test.renderResult(document.getElementById("result-mount"), {
+        scores,
+        profile,
+        nickname: state.nickname,
+      });
     });
     saveResult(scores, profile);
     show("result");
