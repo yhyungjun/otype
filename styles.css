@@ -870,3 +870,38 @@ body {
   .tabbar a svg { width: 22px; height: 22px; }
   .tabbar a.is-active { color: var(--primary); }
 }
+
+/* ===== 결과 카드 공개 (card-reveal.js) ===== */
+.is-sealed > #result-mount, .is-sealed > .result-actions, .is-sealed > .result-cta { display: none; }
+.result-view:not(.is-sealed) > #result-mount, .result-view:not(.is-sealed) > .result-actions { animation: fade 0.3s ease; }
+/* 돌아가는 카드 모서리가 상단 메뉴에 가려지지 않게 띄운다 */
+#view-result { padding-top: 28px; }
+.reveal { perspective: 2000px; }
+.reveal-inner { position: relative; transform-style: preserve-3d; transform: rotateY(180deg); }
+.reveal .share-card, .reveal-back { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.reveal-back {
+  /* 1px 띄우지 않으면 사파리가 겹친 두 면 사이에 이음새를 그린다 */
+  position: absolute; inset: 0; width: 100%; transform: rotateY(180deg) translateZ(1px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  font-family: inherit; color: #eaf1fb; cursor: pointer; padding: 24px;
+  background: radial-gradient(circle at 50% 38%, rgba(75, 143, 252, 0.32), transparent 60%), linear-gradient(160deg, #0f1b34, #14264a);
+  border: 1px solid rgba(255, 255, 255, 0.10); border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(15, 12, 40, 0.35);
+  transition: transform 160ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.reveal-back::before {
+  content: ""; position: absolute; inset: 12px; pointer-events: none;
+  border: 1px solid rgba(159, 178, 206, 0.35); border-radius: 12px;
+}
+.reveal-back:active { transform: rotateY(180deg) translateZ(1px) scale(0.98); }
+.reveal-back:focus-visible { outline: 3px solid var(--primary); outline-offset: 4px; }
+.reveal-name { margin-top: 16px; font-size: 0.85rem; font-weight: 600; color: #9fb2ce; }
+.reveal-title { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.reveal-hint { margin-top: 12px; font-size: 0.9rem; font-weight: 700; color: #7fb0ff; }
+.result-summary .sc-name:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  /* 회전 없이 겹쳐 두고 뒷면만 옅어지게 한다 */
+  .reveal-inner, .reveal-back, .reveal-back:active { transform: none; }
+  .result-view.active, .result-view > #result-mount, .result-view > .result-actions { animation: none !important; }
+}
