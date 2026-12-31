@@ -395,17 +395,12 @@ async function renderResults(session) {
     root.replaceChildren(messageCard("결과를 불러오지 못했어요"));
     return;
   }
-  if (!data.length) {
-    const empty = document.createElement("div");
-    empty.className = "name-card";
-    empty.innerHTML = `
-      <span class="name-badge">도감이 비어 있어요</span>
-      <h2 class="name-title">첫 유형을 채워 볼까요?</h2>
-      <p class="name-sub">검사를 완료하면 결과가 여기에 모여요.</p>
-      <a class="btn btn-primary btn-lg" href="index.html">테스트 고르러 가기</a>`;
-    root.replaceChildren(empty);
-    return;
-  }
+  const dex = buildDex(data, openDetail);
+  const list = document.createElement("div");
+  root.replaceChildren(dex, list);
+  playDex(dex, data);
+  if (!data.length) return;
+
   // 테스트별 그룹화 — 첫 등장 순서 유지(데이터는 이미 created_at desc)
   const groups = [];
   const byId = new Map();
@@ -452,7 +447,7 @@ async function renderResults(session) {
         wrap.appendChild(grid);
       });
 
-    root.replaceChildren(wrap);
+    list.replaceChildren(wrap);
   }
 
   paint();
